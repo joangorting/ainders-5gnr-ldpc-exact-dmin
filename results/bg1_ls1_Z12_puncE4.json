@@ -1,0 +1,166 @@
+{
+  "receipt_type": "prover_a_search",
+  "bg": 1,
+  "mode": "punc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 12,
+  "compiler": "clang-21.0.0 (apple-21000101)",
+  "subcols": [],
+  "d_core_assumption": 0,
+  "search_wmin": 1,
+  "search_wmax": 6,
+  "lower_bound_proved": true,
+  "proved_lb": 3,
+  "witness_weight": 3,
+  "exact_d": 3,
+  "witness_core": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      24,
+      2
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 7,
+    "punc_core": 3,
+    "wt_e5": 11,
+    "punc_e5": 7,
+    "wt_e6": 16,
+    "punc_e6": 12,
+    "wt_e7": 19,
+    "punc_e7": 15,
+    "wt_e8": 23,
+    "punc_e8": 19,
+    "wt_full": 122,
+    "punc_full": 118
+  },
+  "steps": [
+    {
+      "w": 1,
+      "found": false,
+      "expected_branches": 24,
+      "completed_branches": 24,
+      "nodes": 24,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 2,
+      "found": false,
+      "expected_branches": 24,
+      "completed_branches": 24,
+      "nodes": 24,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 3,
+      "found": true,
+      "expected_branches": 24,
+      "completed_branches": 1,
+      "nodes": 141,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        60,
+        45,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

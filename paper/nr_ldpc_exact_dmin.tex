@@ -1,0 +1,763 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\Large\bfseries Independently Certified Minimum Distance Atlas and Multi-Kernel Verification\\
+for 3GPP 5G NR (TS 38.212) Base Graph 1 and Base Graph 2 LDPC Codes}
+
+\author{Anders Houlberg\\
+\small Ainders Math Lab, Copenhagen, Denmark\\
+\small ORCID: \href{https://orcid.org/0009-0001-5943-3957}{0009-0001-5943-3957}}
+
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an independently certified minimum Hamming distance atlas and
+formal verification suite for the standardized quasi-cyclic low-density
+parity-check (QC-LDPC) codes of 3GPP~5G~New~Radio
+(\emph{ETSI~TS~138~212~V17.3.0 / 3GPP~TS~38.212~Release~17}) across all eight
+official lifting sets $i_{\mathrm{LS}}\in\{0,\dots,7\}$ of both Base Graph~1
+(BG1, eMBB) and Base Graph~2 (BG2, URLLC).
+Relative to the July~2026 study of Danilko, Mogilnykh, and
+Tikhomolov~(\code{arXiv:2607.04716}) and the November~2026 uncertified
+computational survey of Kumar~(\code{GSI-R-0010}), our contribution provides
+independent multi-prover lower-bound certification, Lean~4 multi-kernel
+formalization of structural theorems and explicit witnesses, and complete
+coverage of the BG2 URLLC layer ladder and punctured cores.
+At the maximum 5G~NR lifting size $Z=384$ ($i_{\mathrm{LS}}=1$), we
+independently certify the exact minimum distances
+$d(C(E[4],384))=11$ and $d(C(E[5],384))=11$ (closing the
+$\{8,\dots,14\}$ interval of \code{arXiv:2607.04716} and independently
+confirming~\code{GSI-R-0010}), tighten the 6-layer code to
+$12 \le d(C(E[6],384)) \le 13$, raise the universal lower bound to
+$d(C(E[j],384))\ge 12$ for all $6\le j\le 23$, and establish (via single-solver
+exact branch-and-bound on the punctured matrix $H'$ plus doubling and Lean-verified
+witnesses) $9\le d(C'(E[4],384))\le 10$ and $9\le d(C'(E[6],384))\le 13$
+(including the Space Development Agency Optical Communications Terminal
+Standard~v4.0.0 $[9984,8448]$ code).
+We document and certify three concrete errata in \code{arXiv:2607.04716}---providing
+independent verification and root-cause analysis for the $Z=192$ and $Z=48$
+corrections first reported (uncertified) in \code{GSI-R-0010}, and reporting a
+new Table~2 mislabeling erratum at $Z=3$:
+(i)~at $Z=192$, multi-prover certification gives
+$d(C(E[4],192))=d(C(E[6],192))=10$ (not $d=8$, as the cited 7-block subcode
+$S_7$ has $d=14$ for $Z\in\{96,192,384\}$ and $d=8$ for $Z\in\{24,48\}$), while
+our single exact punctured solver establishes $d(C'(E[4],192))=9$;
+(ii)~at $Z=48$, the punctured code has exact $d(C'(E[4],48))=5$ (not $6$, with
+Lean-verified witness and exact cyclic-orbit root cause); and
+(iii)~Table~2 mislabeled the weight enumerator of $C(E[6],3)$ as $C(E[4],3)$.
+Across all eight BG1 lifting sets at $Z_{\max}$, combining our dual-checked
+unpunctured lower bounds ($d\ge 12$ on $i_{\mathrm{LS}}\in\{2,7\}$ and
+$d\ge 10$ on $i_{\mathrm{LS}}=6$) with three attributed witnesses from
+\code{GSI-R-0010} (independently verified in Lean~4 and Layer~3) closes exact
+$d(C(E[4],Z_{\max}))=(11,11,12,9,11,11,10,12)$---exposing a pronounced
+non-monotonicity in $Z_{\max}$---as well as exact
+$d(C(E[4..6],Z_{\max}))=(12,12,12)$ for $i_{\mathrm{LS}}\in\{2,7\}$ and
+$(10,10,10)$ for $i_{\mathrm{LS}}=6$.
+Across all eight BG2 lifting sets at $Z_{\max}$, we multi-prover certify a
+universal URLLC progression $d(C(E[4..7],Z_{\max}))=(8,8,12,14)$ and establish
+punctured distances $d(C'(E[4],Z_{\max}))\in\{7,8\}$ via single-solver exact
+search on $H'$ with Lean-verified witnesses.
+Twelve structural theorems and 60 explicit codeword witness declarations
+(58 distinct matrix/support pairs) are formally verified in pure
+Lean~4.36.0 + Mathlib (0~\code{sorry}, 0~\code{native\_decide}, standard axioms
+only) across three independent Lean kernel implementations in four runs
+(\code{lake --wfail}, \code{leanchecker --fresh}, \code{nanoda\_bin}, and
+\code{con-ron --verified}).
+Lower-bound exclusions are independently cross-checked per an explicit
+per-instance coverage matrix by dual-compiler C++17 MRV branch-and-bound,
+CaDiCaL SAT + \code{lrat-check} proofs, and an independent C11 64-bit bitset
+backtracker (all thread-sanitized); a zero-assert Python~3.10+ auditor
+separates static witness/schema/CNF-digest validation from live native and LRAT
+replay (\code{-{-}replay-\allowbreak native}, \code{-{-}replay-\allowbreak lrat}) and rejects 207/207
+production-path adversarial tamper controls when \code{lrat-check} and
+\code{cadical} are available (195/195 stdlib-only, 201/201 with
+\code{lrat-check}).
+\end{abstract}
+
+\section{Introduction}
+Quasi-cyclic low-density parity-check (QC-LDPC) codes defined in
+3GPP~TS~38.212~\cite{3gpp38212} form the data-channel forward error correction
+backbone of 5G~New~Radio (NR)~\cite{richardson2018} and have been adopted by
+next-generation free-space optical satellite links in the Space Development
+Agency (SDA) Optical Communications Terminal (OCT) Standard~v4.0.0~\cite{sdaoct}.
+The standard defines two protograph base graphs---Base Graph~1 (BG1,
+$46\times 68$, $K=22Z$, high-rate eMBB) and Base Graph~2 (BG2, $42\times 52$,
+$K=10Z$, low-rate URLLC)---each lifted over eight distinct shift sets
+$i_{\mathrm{LS}}\in\{0,\dots,7\}$ covering 51 lifting sizes $Z\in[2,384]$, with
+the first $2Z$ systematic bits punctured prior to transmission.
+
+Determining the exact minimum Hamming distance $d_{\min}$ of standardized
+QC-LDPC codes is critical for predicting high-SNR error floors and undetected
+block error rates (UIBLER), yet remains computationally hard at realistic block
+lengths~\cite{smarandache2012,butler2013,butler2016}.
+In July~2026, Danilko, Mogilnykh, and Tikhomolov~\cite{danilko2026} studied BG1
+lifting set $i_{\mathrm{LS}}=1$ ($Z\mid 384$) using Vontobel--Smarandache upper
+bounds and reduced-circulant Brouwer--Zimmermann (Magma) lower bounds, obtaining
+$8 \le d(C(E[4],384)) \le 14$, $7 \le d(C'(E[4],384)) \le 14$, and
+$8 \le d(C(E[6],384)) \le 14$, while leaving BG1 sets $i_{\mathrm{LS}}\neq 1$
+and all of BG2 unexplored.
+Subsequently, in November~2026, Kumar~\cite{kumar2026} published a broad
+computational survey of 860 5G~NR LDPC sub-codes (with explicit witness
+codewords in \code{subcode\_distances.jsonl}), reporting
+$d(C(E[4],384))=d(C(E[5],384))=11$, the principal $Z=48$ and $Z=192$
+corrections to~\cite{danilko2026}, and exact BG1 sub-code distances across
+additional lifting sets, while explicitly qualifying its computational lower
+bounds as uncertified.
+Separately, Park, Ha, and Ha~\cite{park_kaist} (KAIST CoCoA
+database~\cite{kaist_dmin}) published full-code minimum-distance codewords for
+selected BG2 liftings via branch-and-cut enumeration.
+
+Against this prior literature, our work does not claim priority for the
+uncertified distances reported in~\cite{kumar2026} or the full-code BG2
+codewords of~\cite{park_kaist,kaist_dmin}. Instead, we deliver an
+\emph{independently certified} exact minimum distance atlas across all eight
+lifting sets of both BG1 and BG2 under a transparent three-layer verification
+architecture that separates formally verified upper-bound witnesses and
+structural monotonicity theorems (Lean~4.36.0 across three kernels) from
+independently cross-checked computational lower bounds and reproducible live
+replay.
+
+\subsection{Summary of Main Contributions}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Independent Certification at Maximum 5G~NR Lifting ($Z=384$):}
+  We independently certify $d(C(E[4],384))=11$ and $d(C(E[5],384))=11$ (closing
+  the $\{8,\dots,14\}$ bracket of~\cite{danilko2026} and independently
+  confirming the uncertified bounds of~\cite{kumar2026}), tighten the 6-layer
+  code to $12 \le d(C(E[6],384)) \le 13$, raise the universal lower bound for
+  all $6\le j\le 23$ from $8$ to $12$, and establish (via single-solver exact
+  search on $H'$ plus Theorem~\ref{thm:doubling} and Lean-verified witnesses)
+  $9 \le d(C'(E[4],384)) \le 10$ and $9 \le d(C'(E[6],384)) \le 13$
+  (Table~\ref{tab:bg1_ls1}).
+\item \textbf{Three Certified Errata in \code{arXiv:2607.04716}:}
+  We independently certify the $Z=192$ and $Z=48$ corrections first reported
+  (uncertified) in Kumar~\cite{kumar2026} (\code{GSI-R-0010})---proving
+  $d(C(E[4],192))=10$ rather than $8$ ($d(C(E^{S_7}[4],192))=14$, single-solver
+  punctured $d(C'(E[4],192))=9$) and $d(C'(E[4],48))=5$ rather than $6$ with
+  the exact cyclic-orbit root cause in Algorithm~3---and report and certify a
+  new third erratum: Table~2 mislabels $C(E[6],3)$ as $C(E[4],3)$ via exact
+  $\F_2$ MacWilliams enumeration (Section~\ref{sec:errata}).
+\item \textbf{8-Set Atlas for BG1 and BG2 (URLLC):}
+  Across all $i_{\mathrm{LS}}\in\{0,\dots,7\}$ at $Z_{\max}$, we close exact
+  $d(C(E[4],Z_{\max}))$ on all eight BG1 sets---combining our dual-checked
+  unpunctured lower bounds with three attributed witnesses from~\cite{kumar2026}
+  to close $E[4..6]$ on $i_{\mathrm{LS}}\in\{2,6,7\}$ (Table~\ref{tab:bg1_all8},
+  exposing non-monotonicity in $Z_{\max}$)---and multi-prover certify the
+  universal BG2 URLLC progression $(8,8,12,14)$ across $E[4..7]$, alongside
+  single-solver exact punctured $d'\in\{7,8\}$ with Lean-verified witnesses
+  (Table~\ref{tab:bg2_all8}).
+\item \textbf{Three-Layer Verification with Explicit Replay Separation:}
+  Twelve structural theorems and 60 explicit witness declarations (58 distinct
+  matrix/support pairs) are verified in pure Lean~4.36.0 + Mathlib across three
+  independent kernel implementations (four runs); lower bounds are checked per
+  the inventory-generated coverage matrix in Table~\ref{tab:coverage} by
+  dual-compiler C++17 (Prover~A), algorithmically independent CaDiCaL SAT +
+  \code{lrat-check} (Prover~B1), and an independent C11 implementation of the
+  same branch-and-bound scheme
+  bitset prover; and a zero-assert Python~3.10+ auditor separates static
+  receipt/witness/CNF-digest validation from live native and LRAT replay while
+  rejecting 207/207 production-path tamper controls (195/195 stdlib-only).
+\end{enumerate}
+
+\section{Standard Ground Truth and Notation}\label{sec:notation}
+All matrices are extracted directly from the official specification
+\emph{ETSI~TS~138~212~V17.3.0 (2022-09) / 3GPP~TS~38.212~Release~17}~\cite{3gpp38212}
+(official PDF SHA-256
+\code{cd875e57f69213b9\allowbreak 9ccae3f6842f11cf\allowbreak ec0c98301e3739ab\allowbreak 17a01e97b3f86d77};
+not vendored in our artifact).
+Table~5.3.2-1 partitions the 51 official lifting sizes into eight sets
+$i_{\mathrm{LS}}=0,\dots,7$ with maximal lifting sizes
+$Z_{\max}=(256,384,320,224,288,352,208,240)$.
+Table~5.3.2-2 specifies BG1 ($46\times 68$, $316$ nonzero entries, $K=22Z$,
+core $4\times 26$), and Table~5.3.2-3 specifies BG2 ($42\times 52$, $197$
+nonzero entries, $K=10Z$, core $4\times 14$).
+Following Section~5.3.2 of~\cite{3gpp38212}, each entry $V_{i,j}$ defines a
+$Z\times Z$ circular permutation matrix $I(P_{i,j})$ obtained by right-shifting
+the $Z\times Z$ identity by $P_{i,j}=V_{i,j}\bmod Z$, so parity check $(i,t)$
+for $t\in\{0,\dots,Z-1\}$ reads
+\begin{equation}\label{eq:qc_check}
+\sum_{j:\, (i,j)\text{ active}} c_{j,\,(t + P_{i,j})\bmod Z} = 0 \pmod{2}.
+\end{equation}
+For $m\ge 4$, $E[m]$ denotes the $m\times(K/Z+m)$ submatrix comprising the
+first $m$ block rows and $K/Z+m$ block columns; $C(E[m],Z)$ is the unpunctured
+binary linear code $\ker H(E[m],Z)$, and $C'(E[m],Z)$ is the transmitted code
+obtained by puncturing the first $2Z$ systematic bits (circulant blocks $0$
+and~$1$).
+A crucial structural property of both BG1 and BG2 is that for every $r\ge 4$,
+block row $r$ touches block column $K/Z+r$ with shift $0$ and no other row
+touches column $K/Z+r$. Consequently, every codeword of $C(E[m],Z)$ is uniquely
+determined by its core projection $c_{\mathrm{core}}\in C(E[4],Z)$ via
+$p_r = H_r c_{\mathrm{core}}$ ($4\le r < m$).
+
+\section{Formal Structural Theorems (Lean 4.36.0)}\label{sec:theorems}
+To formally establish our unpunctured quasi-cyclic structural reductions and
+explicit codeword witnesses in a proof assistant, we formalize single-circulant
+block matrices $H(B,Z)$ (\code{QCMatrix}) over $\code{ZMod 2}$ in Lean~4.36.0 +
+Mathlib (\code{LDPC5G/Core.lean} and \code{LDPC5G/Theorems.lean}) and prove
+twelve exported structural theorems (checked across three independent kernel
+implementations in four verification runs with standard axioms
+\code{[propext, Classical.choice, Quot.sound]} only). Algebraic elimination
+forming the punctured matrix $H'$, punctured-block symmetry anchoring, and
+instantiation of \code{IsLayerExtension} and \code{PuncturedInjective} to the
+TS~38.212 tables are verified externally in C++17 and Python
+(Table~\ref{tab:coverage}):
+
+\begin{theorem}[Cyclic Shift Invariance \& Canonical Representative; \code{wlog\_canonical\_representative}]\label{thm:wlog}
+For any quasi-cyclic matrix $H(B,Z)$ ($Z>0$) and any shift $k\in\mathbb{N}$,
+simultaneous blockwise cyclic rotation $\sigma_k(c)_{j,p}=c_{j,(p+k)\bmod Z}$
+preserves membership in $C(B,Z)$, full Hamming weight $\mathrm{wt}(c)$, and
+left-punctured weight $\mathrm{wt}'(c)$.
+Consequently, every nonzero codeword $c\in C(B,Z)$ admits an explicit shift
+$k\in\mathrm{Fin}\,Z$ and canonical representative $c'=\sigma_k(c)$
+of identical full and punctured weights whose minimum active block $b_0$
+satisfies $c'_{b_0,0}=1$ and $c'_{j,p}=0$ for all $j<b_0$.
+\end{theorem}
+
+\begin{theorem}[Layer-Extension Monotonicity; \code{layer\_extension\_monotonicity}]\label{thm:layer}
+If $H_{\mathrm{ext}}$ extends $H_{\mathrm{core}}$ by $e$ rows and $e$
+degree-$1$ identity-diagonal parity columns (exact TS~38.212 BG1/BG2
+structure), every nonzero codeword $c$ of $H_{\mathrm{ext}}$ projects to a
+nonzero codeword $c_{\mathrm{core}}$ of $H_{\mathrm{core}}$ satisfying
+$\mathrm{wt}(c_{\mathrm{core}})\le \mathrm{wt}(c)$ and
+$\mathrm{wt}'(c_{\mathrm{core}})\le \mathrm{wt}'(c)$, so
+$d(C(E[j+e],Z))\ge d(C(E[j],Z))$.
+Moreover, under the puncturing-injectivity hypothesis
+\code{PuncturedInjective} (no nonzero codeword of $H_{\mathrm{core}}$ is
+supported solely in punctured blocks $\{0,1\}$, independently verified by
+$\F_2$ rank checks across all $102$ standardized BG1/BG2 lifts),
+$\mathrm{wt}'(c_{\mathrm{core}})>0$ as well
+(\code{punctured\_\allowbreak layer\_\allowbreak extension\_\allowbreak monotonicity}), giving
+$d(C'(E[j+e],Z))\ge d(C'(E[j],Z))$.
+\end{theorem}
+
+\begin{theorem}[Punctured Bounds \& Doubling; \code{doubling\_distance\_monotonicity}]\label{thm:doubling}
+For any codeword $c$ of $H(B,Z)$, $\mathrm{wt}'(c)\le\mathrm{wt}(c)\le\mathrm{wt}'(c)+2Z$.
+Moreover, for any $Z'>0$ and $Z=2Z'$, every nonzero codeword $c\in C(B,2Z')$
+induces a nonzero codeword $u\in C(B,Z')$ (either via modular folding modulo
+$Z'$ or half-period restriction when $c$ is $Z'$-periodic) with
+$\mathrm{wt}(u)\le\mathrm{wt}(c)$ and $\mathrm{wt}'(u)\le\mathrm{wt}'(c)$.
+Whenever puncturing blocks $\{0,1\}$ is injective on $C(B,Z')$ (which holds for
+both BG1 and BG2 $E[4]$ via exact Gaussian elimination of columns $0$ and $1$),
+$d(C'(B,2Z'))\ge d(C'(B,Z'))$.
+\end{theorem}
+
+\begin{theorem}[Sparse Witness Soundness; \code{sparse\_check\_sound}]\label{thm:sparse}
+If a duplicate-free in-bounds support list $L\subset \{0,\dots,n-1\}\times\{0,\dots,Z-1\}$
+induces an even number of hits at every parity check $(r,t)$ across all rows
+$r<m$, then its indicator vector $\code{ofSupport}(L)$ satisfies
+\code{IsCodeword} over $\code{ZMod 2}$, with exact
+$\mathrm{wt}=|L|$ and $\mathrm{wt}'=|\{(b,p)\in L: b\ge 2\}|$.
+\end{theorem}
+
+Theorem~\ref{thm:sparse} enables pure kernel reduction (\code{decide}, zero
+\code{native\_decide}) of all 60 codeword witness declarations over $Z\le 384$,
+with the full \code{LDPC5G.Witnesses} module compiling in under $5\,\mathrm{s}$
+(\code{verify\_receipts/\allowbreak lean/\allowbreak lake\_build.log}).
+
+\section{Exact Tanner-Graph and Algebraic Punctured Elimination Algorithms}\label{sec:algo}
+\subsection{Unpunctured Core + Extension Pruning (Prover A)}
+By Theorem~\ref{thm:wlog}, testing whether $C(E[m],Z)$ contains a nonzero
+codeword of weight $\le W$ decomposes cleanly into independent subproblems
+indexed by the minimum active core block $b_0\in\{0,\dots,N_{\mathrm{core}}-1\}$
+with $c_{b_0,0}=1$ and all blocks $b<b_0$ fixed to~$0$.
+At each search node, we maintain the set of currently unsatisfied core checks
+$U_{\mathrm{core}}$ (rows $0..3$, size $u=|U_{\mathrm{core}}|$) and unsatisfied
+extension checks $U_{\mathrm{ext}}$ (rows $4..m-1$, size $e=|U_{\mathrm{ext}}|$)
+using $O(1)$ swap-removal arrays without heap allocations or integer divisions.
+Let $D_{\mathrm{core}}$ and $D_{\mathrm{ext}}$ denote the maximum core and
+extension degrees over blocks $b\ge b_0$, and $k$ the number of chosen core
+bits. Any completion adding $r\ge r_{\min}=\lceil u/D_{\mathrm{core}}\rceil$
+core bits has final weight at least
+\begin{equation}\label{eq:ext_lb}
+k + \min_{r\ge r_{\min}}\bigl(r + \max(0,\, e - r D_{\mathrm{ext}})\bigr),
+\end{equation}
+which evaluates in $O(1)$ as $k+r_{\min}+e$ when $D_{\mathrm{ext}}=0$, and
+otherwise at
+$r\in\{r_{\min},\,\allowbreak \max(r_{\min},\lfloor e/D_{\mathrm{ext}}\rfloor),\,\allowbreak \max(r_{\min},\lceil e/D_{\mathrm{ext}}\rceil)\}$.
+When $u=0$ and $k+e>W$ (possible for $m>4$), both native provers perform an
+unconditional complete superset continuation over remaining variables with
+block $\ge b_0$, pruning only when $k\ge W$ or an explicitly supplied,
+independently verified core distance $d_{\mathrm{core}}$ satisfies
+$k+d_{\mathrm{core}}>W$ (so any proper core superset has core weight
+$\ge k+d_{\mathrm{core}}>W$).
+At each internal node we branch on an unsatisfied core check with minimum
+remaining valid candidates (MRV), and at the final core bit ($k=W-1$) we query
+an exact check-set hash table verified by element-wise sorted check equality.
+On BG1 $Z=192$ ($w\le 9$), this visits $2.35\times 10^8$ nodes in $3.45\,\mathrm{s}$
+on 4~threads without restricting to 7-block subsets.
+
+\subsection{Exact Algebraic Elimination for Punctured \texorpdfstring{$C'(E[4],Z)$}{C'(E[4],Z)}}
+In BG1 $E[4]$, block column~$0$ appears in rows $\{0,1,2,3\}$ while column~$1$
+appears in rows $\{0,2,3\}$ (absent from row~$1$).
+Over the circulant ring $R_Z=\F_2[x]/(x^Z+1)$, row~$1$ uniquely expresses
+$c_0(x)$ as a linear combination of $(c_2,\dots,c_{25})$, and row~$0$ then
+uniquely expresses $c_1(x)$ from $(c_0,c_2,\dots,c_{25})$.
+Substituting $(c_0,c_1)$ into rows~$2$ and~$3$ yields an \emph{exact}
+$2Z\times 24Z$ quasi-cyclic parity-check matrix $H'_{\mathrm{BG1}}$ for
+$C'(E[4],Z)$ whose lifting-dependent column degrees span $\{2,4,5,6,7\}$ at
+$(i_{\mathrm{LS}}=1, Z=384)$ and $\{1,\dots,7\}$ across all $51$ standardized
+BG1 lifts (strictly within the solver's degree-$\le 8$ leaf-lookup capacity).
+Analogously, in BG2 $E[4]$, column~$0$ appears in $\{0,1,2\}$ (absent from
+row~$3$) and column~$1$ in $\{0,2,3\}$ (absent from row~$1$), so rows~$1$
+and~$3$ independently eliminate $c_0$ and $c_1$, giving an exact $2Z\times 12Z$
+parity-check matrix $H'_{\mathrm{BG2}}$ for BG2 $C'(E[4],Z)$.
+Running our exact solver directly on $H'$ with generalized degree-$\le 8$ leaf
+lookup proves exact punctured minimum distances directly, and every witness is
+lifted back to $(c_0,c_1,c_2,\dots)$ and verified against all 46 (or~42) rows
+of the original TS~38.212 matrix.
+
+\section{Main Results: Certified 3GPP 5G NR Minimum Distance Atlas}\label{sec:results}
+\subsection{BG1 Lifting Set \texorpdfstring{$i_{\mathrm{LS}}=1$ ($Z\mid 384$)}{i\_LS=1 (Z|384)} vs.\ \texorpdfstring{\code{arXiv:2607.04716}}{arXiv:2607.04716} and \texorpdfstring{\code{GSI-R-0010}}{GSI-R-0010}}
+Table~\ref{tab:bg1_ls1} compares our independently certified results against
+the published bounds of Danilko, Mogilnykh, and Tikhomolov~\cite{danilko2026},
+and notes agreement with the uncertified computational bounds subsequently
+reported by Kumar~\cite{kumar2026}.
+
+\begin{table}[ht]
+\centering
+\caption{Independently certified minimum distances and tightened bounds on 3GPP TS~38.212 BG1, lifting set $i_{\mathrm{LS}}=1$ ($Z\mid 384$), compared with Danilko--Mogilnykh--Tikhomolov~\cite{danilko2026} (uncertified values for $Z\in\{48,192,384\}$ were also reported in~\cite{kumar2026}).}
+\label{tab:bg1_ls1}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llccccl@{}}
+\toprule
+Code (BG1, $i_{\mathrm{LS}}\!=\!1$) & $[n,k]$ & Prior~\cite{danilko2026} & \textbf{Certified} & LB Nodes & Time & Status / Significance \\
+\midrule
+$C(E[4],48)$ & $[1248,1056]$ & $6$ & $6$ (exact) & $3.78\times 10^4$ & $0.001\,\mathrm{s}$ & Confirmed (A + B1 LRAT + B2) \\
+$C'(E[4],48)$ & $[1152,1056]$ & $6^*$ & $\mathbf{5}$ (exact, A) & $3.51\times 10^4$ & $0.001\,\mathrm{s}$ & \textbf{Pub.\ val.\ refuted} (Err.~2;~\cite{kumar2026}) \\
+$C(E[4],96)$ & $[2496,2112]$ & $6$ & $6$ (exact) & $3.78\times 10^4$ & $0.001\,\mathrm{s}$ & Confirmed (A + B1 LRAT + B2) \\
+$C'(E[4],96)$ & $[2304,2112]$ & $6$ & $6$ (exact, A) & $1.60\times 10^6$ & $0.021\,\mathrm{s}$ & Confirmed (Prover~A on $H'$) \\
+$C(E[4],192)$ & $[4992,4224]$ & $8^*$ & $\mathbf{10}$ \textbf{(exact)} & $2.35\times 10^8$ & $3.45\,\mathrm{s}$ & \textbf{Pub.\ val.\ refuted} (Err.~1;~\cite{kumar2026}) \\
+$C'(E[4],192)$ & $[4608,4224]$ & $7\text{--}8^*$ & $\mathbf{9}$ (exact, A) & $2.45\times 10^{10}$ & $256.4\,\mathrm{s}$ & \textbf{Exceeds pub.\ UB $8$} (A on $H'$) \\
+$C(E[6],192)$ & $[5376,4224]$ & $\ge 8$ & $\mathbf{10}$ \textbf{(exact)} & Thm.~\ref{thm:layer} & ($E[4]$) & Closed via $\mathrm{wt}_6\!=\!10$ witness \\
+\midrule
+$C(E[4],384)$ & $[9984,8448]$ & $8\text{--}14$ & $\mathbf{11}$ \textbf{(exact)} & $2.33\times 10^9$ & $23.1\,\mathrm{s}$ & \textbf{Certified exact} (A + B2; conf.~\cite{kumar2026}) \\
+$C'(E[4],384)$ & $[9216,8448]$ & $7\text{--}14$ & $\mathbf{9\text{--}10}$ & Thm.~\ref{thm:doubling} & ($Z\!=\!192$) & \textbf{86\% gap closed} (LB $+2$ via A, UB $-4$) \\
+$C(E[5],384)$ & $[10368,8448]$ & $8\text{--}14$ & $\mathbf{11}$ \textbf{(exact)} & Thm.~\ref{thm:layer} & ($E[4]$)$^\ddagger$ & \textbf{Certified exact} (A + Thm.~\ref{thm:layer}; conf.~\cite{kumar2026}) \\
+$C'(E[5],384)$ & $[9600,8448]$ & $7\text{--}14$ & $\mathbf{9\text{--}11}$ & Thm.~\ref{thm:doubling} & ($Z\!=\!192$) & \textbf{Both sides} (LB $+2$ via A, UB $-3$) \\
+$C(E[6],384)$ & $[10752,8448]$ & $8\text{--}14$ & $\mathbf{12\text{--}13}$ & $2.27\times 10^{10}$ & $340.4\,\mathrm{s}$ & \textbf{83\% gap closed} (A + B2; LB $+4$, UB $-1$) \\
+$C'(E[6],384)^\dagger$ & $[9984,8448]$ & $8\text{--}14^\S$ & $\mathbf{9\text{--}13}$ & Thm.~\ref{thm:doubling} & ($Z\!=\!192$) & \textbf{SDA-OCT v4.0.0} (p.~3: $+1$/$-1^\S$) \\
+$C(E[j],384)$ ($7\!\le\!j\!\le\!23$) & $[(22\!+\!j)384,8448]$ & $8\text{--}14..32^\parallel$ & $\mathbf{12\text{--}\mathrm{UB}_j}^\parallel$ & Thm.~\ref{thm:layer} & ($E[6]$) & \textbf{$+4$-bit LB across $j\!=\!7..23$} \\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\linewidth}@{}}{\footnotesize $^*$Published value refuted in Sec.~\ref{sec:errata} (Errata~1--2 first noted uncertified in~\cite{kumar2026}). $^\dagger$SDA OCT v4.0.0~\cite{sdaoct}. $^\ddagger$Direct $E[5]$ $w\!=\!10$ UNSAT: $2.33\times 10^9$ nodes ($21.1\,\mathrm{s}$, also inherited from $E[4]$); direct $E[5]$ witness search: $1.07\times 10^{10}$ nodes ($65.8\,\mathrm{s}$). $^\S$Table~4 of~\cite{danilko2026} inherits $7\text{--}14$, while~\cite[p.~3]{danilko2026} explicitly reports $8\text{--}14$ (our $9\text{--}13$---with LB inherited via Prover~A on $H'$ at $Z=192$---improves their strongest explicit statement by $+1$/$-1$); Kumar~\cite{kumar2026} separately reports an uncertified $11\text{--}13$ bracket. $^\parallel$Table~4 of~\cite{danilko2026} lists prior upper bounds $14$ ($j\!=\!7..8$), $18$ ($9..11$), $22$ ($12..13$), $24$ ($14$), $26$ ($15..20$), and $32$ ($21..23$); our improvement for $7\le j\le 23$ is strictly the certified $+4$-bit lower bound ($8\to 12$), while our self-contained Layer-3 extended witness weights from $W_{384}^{(a)}$ are $\mathrm{UB}_{7..23}=(15,16,19,20,21,24,25,26,27,31,32,32,33,35,36,37,38)$.}
+\end{tabular}
+\end{table}
+
+Two findings stand out at $Z=384$:
+First, we exhibit two distinct weight-$11$ codewords of $C(E[4],384)$ with
+complementary extremal properties (all coordinates 0-based $(b,p)$):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Witness $W_{384}^{(a)}$ (blocks $\ge 5$):}
+  \[
+  W_{384}^{(a)} = \{(5,0),(6,188),(8,187),(10,260),(12,220),(22,262),(23,261),(24,261),(25,128),(25,131),(25,261)\}.
+  \]
+  Because row~$4$ of BG1 connects only to columns $\{0,1,26\}$ and $W_{384}^{(a)}$
+  has zero support in blocks $\{0,1\}$, it extends with zero parity in row~$4$
+  ($\mathrm{wt}_5=11$, certifying $d(C(E[5],384))=11$) and only two parity bits
+  in row~$5$ ($\mathrm{wt}_6=\mathrm{wt}'_6=13$, improving the prior upper bound
+  $14$ of~\cite{danilko2026} on the SDA-OCT 6-layer code $C'(E[6],384)$).
+\item \textbf{Witness $W_{384}^{(b)}$ (active in punctured block $1$):}
+  \[
+  W_{384}^{(b)} = \{(1,0),(4,245),(9,197),(11,373),(12,36),(12,299),(20,228),(21,327),(23,19),(24,215),(25,297)\}.
+  \]
+  Its punctured weight is $\mathrm{wt}'_4=10$ (and $\mathrm{wt}'_5=11$),
+  tightening the prior upper bound $14$ of~\cite{danilko2026} on $C'(E[4],384)$
+  by $4$~bits.
+\end{itemize}
+Second, exhausting $w\le 11$ on $C(E[6],384)$ ($2.27\times 10^{10}$ nodes,
+$340.4\,\mathrm{s}$ in Prover~A, independently confirmed by Prover~B2) certifies
+$d(C(E[6],384))\ge 12$, narrowing the 6-layer code to $\{12,13\}$ and lifting
+the universal lower bound on $C(E[j],384)$ for all $j\in\{6,\dots,23\}$ from
+$8$ to $12$ via Theorem~\ref{thm:layer}.
+
+\subsection{Three Certified Errata in \texorpdfstring{\code{arXiv:2607.04716}}{arXiv:2607.04716}}\label{sec:errata}
+\paragraph{Erratum~1 ($Z=192$ unpunctured and subcode $S_7$; first noted uncertified in~\cite{kumar2026}).}
+In~\cite[p.~16; Table~4 on p.~18]{danilko2026}, the authors claimed
+$d(C(E[4],192))=8$ by citing a 7-column subcode
+$S_7=\{5,8,9,15,18,25,26\}$ (1-based; $\{4,7,8,14,17,24,25\}$ 0-based) with
+claimed $d(C(E^{S_7}[4],192))=8$.
+Both Prover~A and Prover~B2 independently prove
+$d(C(E^{S_7}[4],48))=8$ and $d(C(E^{S_7}[4],Z))=14$ for all
+$Z\in\{96,192,384\}$; moreover, Prover~B1 produces a machine-checked
+\code{lrat-check} UNSAT proof of $d(C(E^{S_7}[4],192))\ge 9$, directly refuting
+$d=8$.
+Over all 26 core columns, $C(E[4],192)$ has exact $d=10$ (verified by Prover~A
+and Prover~B2, with Lean-verified witness
+$\{(1,0),\allowbreak (7,81),\allowbreak (20,144),\allowbreak (21,93),\allowbreak (23,6),\allowbreak (23,131),\allowbreak (23,173),\allowbreak (24,6),\allowbreak (24,131),\allowbreak (24,134)\}$
+achieving $\mathrm{wt}_4=10,\mathrm{wt}'_4=9$, plus a second weight-$10$
+witness achieving $\mathrm{wt}_4=\mathrm{wt}_5=\mathrm{wt}_6=10$).
+First reported (uncertified) in Kumar~\cite{kumar2026} (\code{GSI-R-0010}),
+our single exact punctured solver (Prover~A) also exhausts $w'\le 8$ on $H'_{\mathrm{BG1}}$ at
+$Z=192$ ($2.45\times 10^{10}$ nodes, $256.4\,\mathrm{s}$, stored in the pure
+UNSAT receipt \code{bg1\_ls1\_Z192\_\allowbreak puncE4\_w8.json} and linked to the
+independently verified weight-$9$ witness in the composite certificate
+\code{bg1\_ls1\_Z192\_\allowbreak puncE4\_exact9.json}), proving exact
+$d(C'(E[4],192))=9$---strictly exceeding the erroneous published upper bound $8$.
+
+\paragraph{Erratum~2 ($Z=48$ left-punctured code; first noted uncertified in~\cite{kumar2026}).}
+In~\cite[p.~16; Table~4 on p.~18]{danilko2026}, the authors claimed
+$d(C'(E[4],48))=6$.
+First reported (uncertified) in Kumar~\cite{kumar2026} (\code{GSI-R-0010}) and
+formally certified here, $d(C'(E[4],48))=5$ (lower bound via single-solver
+Prover~A on $H'$), with the published value $6$ refuted by the Lean-verified weight-$6$
+codeword (\code{LDPC5G.\allowbreak Witnesses.\allowbreak bg1\_ls1\_Z48\_puncE4\_wt5\_erratum2},
+stored identically in \code{results/\allowbreak bg1\_ls1\_Z48\_puncE4.json})
+\[
+W_{48}^{\mathrm{punc}} = \{(1,13),(4,0),(6,20),(7,31),(11,7),(16,6)\},
+\]
+whose single bit in punctured block~$1$ leaves punctured weight~$5$.
+The exact root cause is visible on p.~16 of~\cite{danilko2026}: Algorithm~3
+tested only the $4$ block supports of \emph{unpunctured} weight-$5$ codewords
+of $C(E[4],24)$ ($96$ words, $4$ cyclic orbits). Our independent enumeration
+establishes that the $240$ weight-$5$ words of $C'(E[4],24)$ reported in
+Table~3 of~\cite{danilko2026} (which carries an erroneous four-support footnote)
+actually partition into $10$ cyclic orbits: the $4$ unpunctured orbits
+($96$ words) plus $6$ strictly punctured orbits ($144$ additional words).
+Reducing $W_{48}^{\mathrm{punc}}$ modulo~$24$ yields the valid $C(E[4],24)$
+codeword $\{(1,13),(4,0),(6,20),(7,7),(11,7),(16,6)\}$ on the 5-block
+unpunctured support $\{4,6,7,11,16\}$ (plus punctured block~$1$), which belongs
+to one of the $6$ strictly punctured cyclic orbits omitted by Algorithm~3.
+
+\paragraph{Erratum~3 ($Z=3$ Table~2 weight enumerator; new in this work).}
+Exact $\F_2$ MacWilliams dual enumeration shows that the Table~2 row labeled
+$C(E[4],3)$ in~\cite{danilko2026}, $A_{1..6}=(0,9,6,297,1317,21895)$, is in
+fact $C(E[6],3)$, whereas true $C(E[4],3)$ has
+$A_{1..6}=(0,9,24,738,5673,74909)$.
+In contrast, Table~3 for $C'(E[4],3)$ matches our exact enumeration across all
+seven digits: $A'_{1..6}=(0,45,968,15852,218232,2442557)$.
+
+\subsection{Certified 8-Lifting-Set Atlas: BG1 and BG2 (URLLC)}
+Tables~\ref{tab:bg1_all8} and~\ref{tab:bg2_all8} report our certified minimum
+distance atlas across all eight official 3GPP lifting sets at $Z_{\max}$.
+On BG1 lifting sets $i_{\mathrm{LS}}\in\{2,6,7\}$, combining our independently
+dual-proved lower bounds (Prover~A and Prover~B2, plus Theorem~\ref{thm:layer})
+with three attributed $E[6]$ codeword witnesses from Kumar~\cite{kumar2026}
+(independently verified in Layer~3 and formally proved in Lean~4 across all
+three kernels) closes exact $C(E[4..6],Z_{\max})$ across those three sets as
+well.
+
+\begin{table}[ht]
+\centering
+\caption{Certified minimum distance atlas for 3GPP TS~38.212 BG1 across all eight lifting sets $i_{\mathrm{LS}}=0,\dots,7$ at $Z_{\max}$. Every $C(E[4],Z_{\max})$ distance is exact.}
+\label{tab:bg1_all8}
+\small
+\begin{tabular}{@{}rrcccccc@{}}
+\toprule
+$i_{\mathrm{LS}}$ & $Z_{\max}$ & $C(E[4],Z_{\max})$ & $C'(E[4],Z_{\max})$ & $C(E[5],Z_{\max})$ & $C(E[6],Z_{\max})$ & LB Nodes ($E[4]$) & Full-46 UB \\
+\midrule
+0 & 256 & $\mathbf{11}$ (exact) & $8\text{--}11$ & $\mathbf{11}$ (exact) & $11\text{--}12$ & $2.45\times 10^9$ & $\le 67$ \\
+1 & 384 & $\mathbf{11}$ (exact) & $\mathbf{9\text{--}10}$ & $\mathbf{11}$ (exact) & $\mathbf{12\text{--}13}$ & $2.33\times 10^9$ & $\le 68^\S$ \\
+2 & 320 & $\mathbf{12}$ (exact$^\dagger$) & $8\text{--}12^*$ & $\mathbf{12}$ (exact$^\dagger$) & $\mathbf{12}$ (exact$^\dagger$) & $2.48\times 10^{10}$ & $\le 72^\dagger$ \\
+3 & 224 & $\mathbf{9}$ (exact) & $8\text{--}9$ & $\mathbf{9}$ (exact) & $9\text{--}10$ & $2.93\times 10^7$ & $\le 48$ \\
+4 & 288 & $\mathbf{11}$ (exact) & $8\text{--}10$ & $11\text{--}12$ & $11\text{--}13$ & $2.39\times 10^9$ & $\le 91$ \\
+5 & 352 & $\mathbf{11}$ (exact) & $8\text{--}11$ & $\mathbf{11}$ (exact) & $11\text{--}13$ & $2.36\times 10^9$ & $\le 64$ \\
+6 & 208 & $\mathbf{10}$ (exact) & $8\text{--}9$ & $\mathbf{10}$ (exact$^\dagger$) & $\mathbf{10}$ (exact$^\dagger$) & $2.26\times 10^8$ & $\le 63^\dagger$ \\
+7 & 240 & $\mathbf{12}$ (exact$^\dagger$) & $8\text{--}12^*$ & $\mathbf{12}$ (exact$^\dagger$) & $\mathbf{12}$ (exact$^\dagger$) & $2.55\times 10^{10}$ & $\le 79^\dagger$ \\
+\bottomrule
+\multicolumn{8}{@{}p{0.97\linewidth}@{}}{\footnotesize $^\dagger$Unpunctured upper-bound witnesses attributed to K.~Kumar~\cite{kumar2026} (\code{GSI-R-0010}), independently verified in Layer~3 and Lean~4 across three kernels; matching unpunctured lower bounds are dual-checked by Prover~A and Prover~B2 plus Theorem~\ref{thm:layer}. $^*$All $C'(E[4],Z_{\max})$ punctured lower bounds ($\ge 8$, and $\ge 9$ at $Z=384$ via $Z=192$) are from single-solver Prover~A on $H'$ (not dual-proved by B1/B2); the $i_{\mathrm{LS}}\in\{2,7\}$ punctured upper bounds $\le 12$ come from the same zero-punctured-support \code{GSI-R-0010} witnesses. $^\S$Full-code extension of $W_{384}^{(a)}$ ($\le 68$); does not improve on the published bound $\le 57$ in~\cite{danilko2026}.}
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Minimum distance atlas for 3GPP TS~38.212 BG2 (URLLC) across all eight lifting sets $i_{\mathrm{LS}}=0,\dots,7$ at $Z_{\max}$. Unpunctured $E[4..7]$ values are multi-prover certified exact (Prover~A + B1/B2 + Lean~4); punctured $C'(E[4])$ values are exact via single-solver Prover~A on $H'$ plus Lean-verified witnesses; $E[8]$ lower bounds are via Prover~A + Layer~3.}
+\label{tab:bg2_all8}
+\small
+\begin{tabular}{@{}rrccccccc@{}}
+\toprule
+$i_{\mathrm{LS}}$ & $Z_{\max}$ & $C(E[4])$ & $C'(E[4])$ (punc.) & $C(E[5])$ & $C(E[6])$ & $C(E[7])$ & $C(E[8])$ & Full-42 UB \\
+\midrule
+0 & 256 & $\mathbf{8}$ & $\mathbf{7}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 88$ \\
+1 & 384 & $\mathbf{8}$ & $\mathbf{7}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 82$ \\
+2 & 320 & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 88$ \\
+3 & 224 & $\mathbf{8}$ & $\mathbf{7}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}17$ & $\le 74$ \\
+4 & 288 & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 88$ \\
+5 & 352 & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 88$ \\
+6 & 208 & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 88$ \\
+7 & 240 & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{8}$ & $\mathbf{12}$ & $\mathbf{14}$ & $15\text{--}18$ & $\le 86$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two engineering insights emerge immediately:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{BG1 Lifting-Set Non-Monotonicity:}
+  Although $i_{\mathrm{LS}}=1$ has the largest lifting size ($Z_{\max}=384$),
+  its 4-layer minimum distance ($d=11$) is strictly beaten by both
+  $i_{\mathrm{LS}}=2$ ($Z_{\max}=320$, exact $d=12$, $2.48\times 10^{10}$ LB
+  nodes) and $i_{\mathrm{LS}}=7$ ($Z_{\max}=240$, exact $d=12$,
+  $2.55\times 10^{10}$ LB nodes), while $i_{\mathrm{LS}}=3$ ($Z_{\max}=224$)
+  drops to $d=9$ and $i_{\mathrm{LS}}=6$ ($Z_{\max}=208$) to $d=10$.
+\item \textbf{BG2 Universal URLLC Progression and Puncturing Split:}
+  Across all eight lifting sets, BG2 exhibits an invariant unpunctured minimum
+  distance ladder $(8,8,12,14)$ on $E[4..7]$ and $d(C(E[8],Z_{\max}))\ge 15$.
+  Although Danilko et al.~\cite[Sec.~2.4]{danilko2026} observe heuristically
+  that high-degree punctured systematic columns are unlikely to participate in
+  minimum-weight codewords at large $Z$, our exact BG2 analysis shows that
+  punctured-block participation still lowers the minimum distance at $Z_{\max}$
+  on three of the eight lifting sets: $i_{\mathrm{LS}}\in\{0,1,3\}$ (including
+  $Z=384$) drop to $d(C'(E[4],Z_{\max}))=7 < 8$, whereas
+  $i_{\mathrm{LS}}\in\{2,4,5,6,7\}$ retain $d(C'(E[4],Z_{\max}))=8$.
+\end{enumerate}
+
+\section{Three-Layer Verification Architecture and Replay Separation}\label{sec:verify}
+To prevent single-solver, single-compiler, or single-kernel blind spots---and
+to avoid conflating static receipt validation with live proof execution---we
+partition verification across three layers (Table~\ref{tab:verification}) and
+report the complete inventory-derived per-instance coverage matrix in
+Table~\ref{tab:coverage}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the three-layer verification architecture, distinguishing static integrity auditing from live solver/kernel execution.}
+\label{tab:verification}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Layer & Independent Component & Scope Verified & Outcome \\
+\midrule
+Layer~1 & Lean 4.36.0 \code{lake --wfail} & 12 structural + 60 witness decls (0 \code{sorry}, 0 \code{native\_decide}) & PASS (official) \\
+Layer~1 & \code{leanchecker --fresh -v LDPC5G} & Fresh replay in official Lean 4.36.0 kernel & PASS (exit 0) \\
+Layer~1 & \code{nanoda\_bin} (ext.\ kernel \#1) & 6,430 exported decls, strict 3-axiom allowlist & PASS (0 errors) \\
+Layer~1 & \code{con-ron --verified} (ext.\ kernel \#2) & 5,853 exported decls independently verified & PASS (accepted) \\
+Layer~2 & Prover A (Apple 21 vs.\ LLVM 23) & C++17 MRV + ASan/UBSan + TSan, 12/12 selftest & PASS (4/4 exact) \\
+Layer~2 & Prover B1 (CaDiCaL + \code{lrat-check}) & Independent Tseitin XOR + Sinz LRAT UNSAT proofs & PASS (178 LRAT) \\
+Layer~2 & Prover B2 (indep.\ C11 impl.) & Same B\&B scheme in C11 bitsets + ASan + TSan, 8/8 selftest & PASS (41 UNSAT) \\
+Layer~3 & \code{audit/\allowbreak verify\_atlas.py} (static) & Zero-assert (\code{-O -B}), 102/102 inj., witnesses, CNF digests & PASS (207/207 rej.$^*$) \\
+Layer~3 & \code{-{-}replay-\allowbreak native}, \code{-{-}replay-\allowbreak lrat} & Bounded live replay (50/85 A, 24/41 B2, 3/12 LRAT)$^\dagger$ & PASS (bit-exact) \\
+\bottomrule
+\multicolumn{4}{@{}p{0.97\linewidth}@{}}{\footnotesize $^*$Negative tamper controls rejected: 195/195 with Python~3.10+ stdlib only, 201/201 with \code{lrat-check}, and 207/207 with \code{lrat-check} + \code{cadical}; separate successful positive controls precede their corresponding live negative-control groups. $^\dagger$Under the documented caps (\code{-{-}replay-max-nodes 50000000}, \code{-{-}replay-lrat-max-Z 96}), live replay covers 50/85 primary Prover~A receipts, 24/41 Prover~B2 receipts, and 3/12 LRAT suites (59/178 branches); passing \code{0} replays all receipts. The shipped \code{results/audit\_final\_receipt.json} records the static + 207/207 control run (\code{replay\_native=false}, \code{replay\_lrat=false}).}
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Complete inventory-derived per-instance verification coverage matrix accounting for all 60/60 Lean witness declarations (58 distinct matrix/support pairs), exact prover cutoffs, and direct vs.\ inherited lower bounds.}
+\label{tab:coverage}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\linewidth} >{\raggedright\arraybackslash}p{0.17\linewidth} >{\raggedright\arraybackslash}p{0.21\linewidth} >{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.13\linewidth} @{}}
+\toprule
+Code Family & Lean Witnesses & Prover A (Direct / Inh.) & Independent LB Cross-Check & Formal Scope \\
+\midrule
+BG1 $E[4], C'(E[4])$ ($Z\!\in\!\{3,6,12,24\}$) & 0 decls (L3 + MacWilliams $Z\!=\!3$) & Direct (8: unpunc.\ $2,2,4,5$; punc.\ $2,2,3,5$) & MacWilliams ($Z\!=\!3$); A selftest ($3,12,24$; punc.\ $3$); B2 selftest ($3$) & Abstract Thm.~\ref{thm:wlog}--\ref{thm:doubling}$^\S$ \\
+BG1 $E[4]$ (8 $Z_{\max}$, $48,96,192$) & 7 decls ($0,1,3..6$; $192$)$^\dagger$ & Direct (11) + LLVM~23 (2: $192,384$) & B2 (11 exact) + B1 ($48,96$: $d\!\ge\!6$) & 7 wit.\ + Thm.~\ref{thm:wlog} \\
+BG1 $S_7$ ($24..384$) & 3 decls ($48,192,384$) & Direct (5) + LLVM~23 (1: $192$) & B2 (5 exact: $8,8,14,14,14$); B1 ($48$: $\ge\!8$; $192$: $\ge\!9^*$) & 3 wit.\ + Thm.~\ref{thm:wlog} \\
+BG1 $E[5,6]$ ($192,384$; $2,6,7$) & 6 decls ($384\,E[5,6]$; $192\,E[6]$; 3 GSI) & Direct (2: $384\,E[5,6]$); inh.\ ($192$; $2,6,7$) & B2 direct ($384\,E[6]$: $\ge\!12$); inh.\ via Thm.~\ref{thm:layer} & 6 wit.\ + Thm.~\ref{thm:layer}$^\S$ \\
+BG1 $C'(E[4..6],Z)$ punc.$^\ddagger$ & 4 decls ($48,192,384\,E[4]$; $384\,E[5]$)$^\ddagger$ & Direct $H'$ (11: $48..192,8\,Z_{\max}$); inh.\ ($384$) & Thms.~\ref{thm:doubling} and~\ref{thm:layer} ($384$: $d'\!\ge\!9$); no B1/B2 on $H'$ & 4 wit.\ + ext.\ $H'^\S$ \\
+BG2 $E[4..7]$ (all 8 $Z_{\max}$) & 32 decls (4 per $i_{\mathrm{LS}}$) & Direct (32) + LLVM~23 (1: $E[6]\,384$) & B1 (8 $E[4]$: $\ge\!8$) + B2 (24 $E[4,6,7]$ exact; $E[5]$ inh.) & 32 wit.\ + Thm.~\ref{thm:layer}$^\S$ \\
+BG2 $E[8]$ (all 8 $Z_{\max}$) & 0 decls (UB via L3 $E[7]$) & Direct (8: $W\!=\!14$ UNSAT $\Rightarrow d\!\ge\!15$) & No B1/B2 (Prover~A only) & Thm.~\ref{thm:layer}$^\S$ \\
+BG2 $C'(E[4],Z_{\max})$ (all 8) & 8 decls (1 per $i_{\mathrm{LS}}$) & Direct $H'$ (8 exact: $7$ or $8$) & No B1/B2 (Prover~A + L3) & 8 wit.\ + ext.\ $H'^\S$ \\
+\midrule
+\textbf{Total} & \textbf{60 (58 distinct)} & \textbf{89 native + 1 comp.\ + 4 wit.-only} & \textbf{12 B1 suites (178 LRAT) + 41 B2} & \textbf{12 + 60 thms} \\
+\bottomrule
+\multicolumn{5}{@{}p{0.98\linewidth}@{}}{\footnotesize $^\dagger$BG1 $i_{\mathrm{LS}}\in\{2,7\}$ $E[4]$ upper bounds are certified via their attributed GSI $E[6]$ declarations counted in the BG1 $E[5,6]$ row. $^*$On $S_7$ at $Z=192$, Prover~B1 LRAT directly proves $d\ge 9$ (refuting $d=8$), while exact $d=14$ is proved by Prover~A and Prover~B2 ($W=13$ UNSAT). $^\ddagger$Punctured $C'(E[6],384)$ ($9\le d'\le 13$) inherits $d'\ge 9$ from $C'(E[4],192)$ via Theorem~\ref{thm:doubling} and Theorem~\ref{thm:layer} (\code{punctured\_layer\_extension\_monotonicity}), and $d'\le 13$ from the zero-punctured-support witness \code{bg1\_ls1\_Z384\_E6\_wt13} counted once in the BG1 $E[5,6]$ row (no double-counting). Inherited-only atlas entries---BG1 $E[5,6]$ for $i_{\mathrm{LS}}\in\{0,3,4,5\}$ and $Z=192$ ($E[5]$), plus $C(E[j],384)$ for $7\le j\le 23$---inherit lower bounds from certified $E[4]$ or $E[6]$ exclusions via Theorem~\ref{thm:layer}, with explicit self-contained Layer-3 extended witness weights (including $\mathrm{UB}_{7..23}=(15,16,19,20,21,24,25,26,27,31,32,32,33,35,36,37,38)$ from $W_{384}^{(a)}$) directly reconciled in Layer~3. $^\S$Lean formalizes abstract \code{QCMatrix} structural theorems and explicit codeword witnesses; algebraic $H'$ elimination, punctured-block anchoring, and instantiation of \code{IsLayerExtension}/\code{PuncturedInjective} to the TS~38.212 tables are verified externally in C++17 and Python.}
+\end{tabular}
+\end{table}
+
+\paragraph{Layer~1 (Pure Lean~4.36.0 + Mathlib, 3 Kernel Implementations / 4 Runs).}
+All twelve exported structural theorems (including \code{wlog\_\allowbreak canonical\_\allowbreak representative}
+exposing $c'=\sigma_k(c)$ and \code{punctured\_\allowbreak layer\_\allowbreak extension\_\allowbreak monotonicity})
+and 60 explicit witness theorem declarations (58 distinct matrix/support pairs,
+programmatically accounted in \code{lean/theorems\_manifest.json}, with the two
+exact duplicate pairs occurring on BG2 $i_{\mathrm{LS}}=2$ ($Z=320$) and
+$i_{\mathrm{LS}}=7$ ($Z=240$), where $E[4]$ and $C'(E[4])$ share identical
+zero-punctured-support weight-8 witnesses) compile with \code{lake --wfail},
+pass a zero-assert \code{python3 -O -B} axiom gate allowing only
+\code{[propext, Classical.choice, Quot.sound]}, replay in the official kernel
+via \code{leanchecker --fresh}, and are independently verified by
+\code{nanoda\_bin} ($6{,}430$ declarations, $0$ errors) and
+\code{con-ron --verified} ($5{,}853$ declarations).
+These formal witness theorems certify codeword membership, exact unpunctured
+and punctured weights, and upper bounds; lower-bound exclusions are proved by
+Layer~2 combined with the Lean monotonicity theorems.
+
+\paragraph{Layer~2 (Independent Lower-Bound Provers, Sanitized).}
+Prover~A (C++17 MRV + exact leaf lookup, complete superset continuation,
+thread-safe worker flags, completed-branch accounting, strict CLI comma and
+output-stream error checks) is built and self-tested (12/12 including $Z=2$
+superset-completeness and $E[10]$ weight regressions) under Apple Clang~21
+(\code{-O3}, ASan/UBSan, and ThreadSanitizer) and upstream LLVM Clang~23.1.1
+(\code{-O3}), reproducing 4/4 distinct-compiler bit-exact node and branch
+vectors.
+Prover~B1 formulates the symmetry-broken existence query as DIMACS~CNF via
+Tseitin 3-XOR chains and Sinz sequential-counter cardinality
+constraints~\cite{sinz2005} (rejecting duplicate or out-of-range
+\code{--subcols} and independently verifying any returned SAT witness), solved
+by CaDiCaL~\cite{biere2024} emitting LRAT UNSAT proofs verified by
+\code{lrat-check}~\cite{cruzfilipe2017} with a strict allowlist
+verdict grammar rejecting unrecognized or conflicting status lines (178/178 verified proofs across all 8
+BG2 $E[4]$ sets, BG1 $S_7$ at $Z=48,192$, and BG1 $E[4]$ at $Z=48,96$, each
+recording exact \code{cnf\_\allowbreak sha256} and \code{lrat\_\allowbreak sha256}).
+Prover~B2 is an independent C11 implementation of the same branch-and-bound
+scheme (64-bit bitset syndromes, lowest-set-bit branching, C11 atomics, checked
+pthread operations, complete superset continuation, explicit \code{subcols}
+serialization, strict CLI rejection, 8/8 self-test under \code{-O3}, ASan/UBSan,
+and TSan), confirming 41/41 UNSAT lower bounds (Table~\ref{tab:coverage});
+Prover~B1 (CaDiCaL SAT + \code{lrat-check}) provides the algorithmically
+independent lower-bound cross-check.
+In \code{results/}, artifact provenance is typed explicitly across 89 native
+Prover~A search receipts (including the pure UNSAT receipt
+\code{bg1\_ls1\_Z192\_\allowbreak puncE4\_w8.json}), 1 composite exact certificate
+(\code{bg1\_ls1\_Z192\_\allowbreak puncE4\_exact9.json}), 4 witness-only records
+(\code{bg1\_ls1\_Z384\_\allowbreak E4\_punc10\_witness.json} plus the three attributed
+Kumar~\cite{kumar2026} witnesses), 12 Prover~B1 LRAT receipts, and 41 Prover~B2
+receipts.
+
+\paragraph{Layer~3 (Zero-Assert Static Auditor, Live Replay Modes, and Tamper Controls).}
+The auditor \code{audit/verify\_atlas.py} (Python~3.10+ stdlib only) contains
+zero acceptance-critical \code{assert} statements (verified identically under
+\code{python3 -B} and \code{python3 -O -B}), enforces strict RFC~8259 JSON
+parsing (rejecting duplicate keys and nonstandard \code{NaN}/\code{Infinity}
+constants), and validates closed top-level and nested schemas (including exact
+13-key \code{witness\_audit} objects, UNSAT placeholders, typed provenance,
+finite nonnegative timings, strict SAT branch accounting, strict integer typing, and stored audit-summary
+reconciliation against eligible replay/tamper configurations) across all
+five receipt types.
+In its default static mode, it verifies all three TS~38.212 data SHA-256
+hashes, 102/102 puncturing-injectivity checks, exact $Z=3$ MacWilliams
+enumerators, every stored witness across all 46/42 rows and at the requested
+target layer, distinct dual-compiler IDs, exact recomputed CNF dimensions and
+\code{cnf\_\allowbreak sha256} across all 178 LRAT branches, Lean toolchain,
+parsed declarations, content-resolved matrix definitions validated against the ETSI tables with
+recomputed distinct matrix/support pairs from \code{Witnesses.lean}, and \code{\#print axioms} directives, rejecting 195/195
+stdlib-only negative tamper controls (201/201 with \code{lrat-check}; 207/207 with
+\code{lrat-check} + \code{cadical}), with separate successful positive controls
+preceding their corresponding live negative-control groups.
+Because static receipt inspection alone cannot prove that recorded UNSAT
+searches or LRAT proofs were genuinely executed, the auditor exposes explicit
+\code{-{-}replay-\allowbreak native} (with \code{clang++}/\code{g++} and
+\code{clang}/\code{gcc} fallback or prebuilt binaries) and
+\code{-{-}replay-\allowbreak lrat} modes that validate full regenerated schemas,
+instance parameters, cutoffs, branch counts/ordering, bit-exact UNSAT node
+vectors, and \code{cnf\_\allowbreak sha256}/\code{lrat\_\allowbreak sha256}
+digests; full formal sign-off pairs replay with
+\code{./lean/\allowbreak verify\_lean.sh}.
+
+\section{Limitations and Open Problems}\label{sec:limits}
+We explicitly distinguish independently closed exact distances from open
+brackets and prior benchmarks:
+(i)~at $Z=384$ on BG1, $d(C'(E[4],384))\in\{9,10\}$ and $d(C(E[6],384))\in\{12,13\}$
+retain a 1-bit gap (while BG1 $i_{\mathrm{LS}}\in\{2,6,7\}$ are now closed on
+$E[4..6]$ via our dual-proved lower bounds combined with attributed witnesses
+from~\cite{kumar2026});
+(ii)~punctured $H'$ lower bounds, BG2 $E[8]$ lower bounds, and small-lift
+BG1 $E[4]$ / $C'(E[4])$ ($Z\in\{3,6,12,24\}$) are certified by Prover~A and
+Layer~3 (supplemented by $Z=3$ MacWilliams and native self-tests), whereas
+unpunctured BG1 $E[4]$ (all eight $Z_{\max}$ plus $Z\in\{48,96,192\}$), BG1
+$S_7$, BG1 $E[6]$ ($Z=384$), and BG2 $E[4,6,7]$ have multi-prover confirmation
+(Table~\ref{tab:coverage}); and
+(iii)~determining exact minimum distances for full 46-layer BG1
+($[25344,8448]$, currently $22\le d\le 57$~\cite{danilko2026}) and full
+42-layer BG2 remains active---note that Park, Ha, and Ha~\cite{park_kaist} and
+the KAIST 5G~NR minimum-distance codeword database~\cite{kaist_dmin} previously
+reported full-code BG2 minimum-distance codewords (for instance, weight-$87$
+codewords at $Z=208$, tighter than our core-extended upper bound of $88$), so
+our contribution on BG2 is strictly the independently certified core/layer
+atlas $E[4..7]$ and punctured $C'(E[4])$, not new full-code records.
+
+\section*{Acknowledgments and Methodology Disclosure}
+\paragraph{AI-Assisted Research \& Verification Disclosure.}
+This work was conducted by Anders Houlberg (Research Lead, Ainders Math Lab,
+Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research
+and formal-verification workflow powered by commercial frontier language models
+from Google, OpenAI, and Anthropic, covering literature analysis,
+search-heuristic engineering, Lean~4 formalization, code synthesis, and
+independent multi-model adversarial review. Within the explicit per-instance coverage matrix
+(Table~\ref{tab:coverage}), structural theorems and explicit codeword witnesses
+are formally checked in Lean~4 across three independent kernel implementations;
+unpunctured BG1 $E[4]$ (all eight $Z_{\max}$ plus $Z\in\{48,96,192\}$), BG1
+$S_7$, BG1 $E[6]$ ($Z=384$), and BG2 $E[4,6,7]$ lower-bound exclusions are
+independently cross-checked across multiple deterministic provers (including
+machine-checked LRAT proofs where listed in Table~\ref{tab:coverage});
+small-lift BG1 $E[4]$ and $C'(E[4])$ ($Z\in\{3,6,12,24\}$), punctured $H'$,
+and BG2 $E[8]$ lower-bound exclusions are certified by our deterministic C++17
+solver and Layer~3 auditor (supplemented by $Z=3$ MacWilliams enumeration and
+native self-tests); and the $Z=24$ cyclic-orbit enumeration is independently
+reproduced computationally. The human author takes full
+responsibility for the release.
+
+\section*{Data and Artifact Availability}
+All source code, verified TS~38.212 parameter tables, JSON certificates, Lean~4
+formalization, verification receipts, and \code{MANIFEST.sha256} are released
+under the MIT license in the accompanying reproducible release package.
+
+\begin{thebibliography}{18}
+\small
+\bibitem{3gpp38212}
+3GPP / ETSI, \emph{5G; NR; Multiplexing and channel coding (3GPP TS 38.212 version 17.3.0 Release 17)}, ETSI TS 138 212 V17.3.0 (2022-09), \url{https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/17.03.00_60/ts_138212v170300p.pdf}.
+
+\bibitem{danilko2026}
+V.~R. Danilko, I.~Yu. Mogilnykh, and Ya.~A. Tikhomolov, ``Minimum distances of LDPC codes in 5G standard,'' \emph{arXiv:2607.04716v1} [cs.IT], July 2026.
+
+\bibitem{kumar2026}
+K.~Kumar, ``Minimum distances of 5G NR LDPC sub-codes,'' Technical Report GSI-R-0010, Generalised Superintelligence, Nov.~16, 2026, \url{https://generalised.si/research/5g-nr-ldpc-minimum-distances}.
+
+\bibitem{park_kaist}
+J.~Park, E.~Ha, and J.~Ha, ``A branch-and-cut algorithm for enumerating minimum-distance codewords in quasi-cyclic LDPC codes,'' manuscript under review, Coding and Communications Laboratory (CoCoA), KAIST.
+
+\bibitem{kaist_dmin}
+KAIST Coding and Communications Lab (CoCoA), \emph{5G NR LDPC Minimum-Distance Codeword Database}, \url{https://ccit.kaist.ac.kr/dmincodewords/}.
+
+\bibitem{richardson2018}
+T.~Richardson and S.~Kudekar, ``Design of low-density parity check codes for 5G New Radio,'' \emph{IEEE Commun. Mag.}, vol.~56, no.~3, pp.~28--34, Mar. 2018.
+
+\bibitem{sdaoct}
+Space Development Agency, \emph{Optical Communications Terminal (OCT) Standard, Version 4.0.0}, Doc.\ ID 9100-001-09, June 2024.
+
+\bibitem{smarandache2012}
+R.~Smarandache and P.~O. Vontobel, ``Quasi-cyclic LDPC codes: Influence of proto- and Tanner-graph structure on minimum Hamming distance upper bounds,'' \emph{IEEE Trans. Inf. Theory}, vol.~58, no.~2, pp.~585--607, Feb. 2012.
+
+\bibitem{butler2013}
+B.~K. Butler and P.~H. Siegel, ``Bounds on the minimum distance of punctured quasi-cyclic LDPC codes,'' \emph{IEEE Trans. Inf. Theory}, vol.~59, no.~7, pp.~4584--4597, July 2013.
+
+\bibitem{butler2016}
+B.~K. Butler, ``Minimum distances of the QC-LDPC codes in IEEE 802 communication standards,'' \emph{arXiv:1602.02831}, 2016.
+
+\bibitem{fossorier2004}
+M.~P.~C. Fossorier, ``Quasi-cyclic low-density parity-check codes from circulant permutation matrices,'' \emph{IEEE Trans. Inf. Theory}, vol.~50, no.~8, pp.~1788--1793, Aug. 2004.
+
+\bibitem{hocevar2004}
+D.~E. Hocevar, ``A reduced complexity decoder architecture via layered decoding of LDPC codes,'' in \emph{Proc. IEEE SiPS}, Oct. 2004, pp.~107--112.
+
+\bibitem{asvadi2011}
+R.~Asvadi, A.~H. Banihashemi, and M.~Ahmadian-Attari, ``Lowering the error floor of LDPC codes using cyclic liftings,'' \emph{IEEE Trans. Inf. Theory}, vol.~57, no.~4, pp.~2213--2224, Apr. 2011.
+
+\bibitem{grassl2006}
+M.~Grassl, ``Searching for linear codes with large minimum distance,'' in \emph{Discovering Mathematics with Magma}, Springer, 2006, pp.~287--313.
+
+\bibitem{usatyuk2019}
+V.~Usatyuk, S.~Egorov, and G.~Svistunov, ``Construction of length and rate adaptive MET QC-LDPC codes by cyclic group decomposition,'' in \emph{Proc. IEEE EWDTS}, 2019.
+
+\bibitem{sinz2005}
+C.~Sinz, ``Towards an optimal CNF encoding of Boolean cardinality constraints,'' in \emph{Proc. CP 2005}, LNCS vol.~3709, pp.~827--831.
+
+\bibitem{biere2024}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt, ``CaDiCaL 2.0,'' in \emph{Proc. CAV 2024}, LNCS vol.~14681, pp.~133--152.
+
+\bibitem{cruzfilipe2017}
+L.~Cruz-Filipe, M.~J.~H. Heule, W.~A. Hunt Jr., M.~Kaufmann, and P.~Schneider-Kamp, ``Efficient certified RAT verification,'' in \emph{Proc. CADE-26}, LNCS vol.~10395, 2017, pp.~220--236.
+\end{thebibliography}
+
+\end{document}

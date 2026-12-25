@@ -1,0 +1,212 @@
+{
+  "receipt_type": "prover_a_search",
+  "bg": 1,
+  "mode": "unpunc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 24,
+  "compiler": "clang-21.0.0 (apple-21000101)",
+  "subcols": [
+    4,
+    7,
+    8,
+    14,
+    17,
+    24,
+    25
+  ],
+  "d_core_assumption": 0,
+  "search_wmin": 1,
+  "search_wmax": 9,
+  "lower_bound_proved": true,
+  "proved_lb": 8,
+  "witness_weight": 8,
+  "exact_d": 8,
+  "witness_core": [
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      8,
+      18
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      14,
+      18
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 8,
+    "punc_core": 8,
+    "wt_e5": 8,
+    "punc_e5": 8,
+    "wt_e6": 8,
+    "punc_e6": 8,
+    "wt_e7": 8,
+    "punc_e7": 8,
+    "wt_e8": 16,
+    "punc_e8": 16,
+    "wt_full": 56,
+    "punc_full": 56
+  },
+  "steps": [
+    {
+      "w": 1,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 7,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 2,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 7,
+      "elapsed_sec": 0.0,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 3,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 22,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 4,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 77,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        31,
+        21,
+        13,
+        7,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 5,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 307,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        157,
+        86,
+        41,
+        16,
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 6,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 1323,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        795,
+        354,
+        129,
+        36,
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 7,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 4549,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        2921,
+        1177,
+        363,
+        77,
+        9,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 8,
+      "found": true,
+      "expected_branches": 7,
+      "completed_branches": 0,
+      "nodes": 1464,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1139,
+        157,
+        7,
+        161,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

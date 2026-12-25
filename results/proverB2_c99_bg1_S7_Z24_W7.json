@@ -1,0 +1,39 @@
+{
+  "receipt_type": "prover_b2_search",
+  "prover": "Prover_B2_C11_Bitset",
+  "compiler": "apple-clang",
+  "bg": 1,
+  "ls": 1,
+  "Z": 24,
+  "layers": 4,
+  "mode": "unpunc",
+  "subcols": [
+    4,
+    7,
+    8,
+    14,
+    17,
+    24,
+    25
+  ],
+  "d_core_assumption": 0,
+  "W": 7,
+  "expected_branches": 7,
+  "completed_branches": 7,
+  "found": false,
+  "lower_bound_proved": true,
+  "proved_lb": 8,
+  "witness_weight": null,
+  "total_nodes": 8085,
+  "elapsed_sec": 0.0001,
+  "nodes_per_b0": [
+    5166,
+    2068,
+    683,
+    149,
+    17,
+    1,
+    1
+  ],
+  "witness_core": []
+}

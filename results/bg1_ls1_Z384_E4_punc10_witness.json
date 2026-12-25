@@ -1,0 +1,73 @@
+{
+  "receipt_type": "witness_only",
+  "bg": 1,
+  "mode": "punc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 384,
+  "subcols": [],
+  "witness_source": "Independent core-search witness (wt4=11, punc4=10); kernel-verified in Lean 4 as LDPC5G.Witnesses.bg1_ls1_Z384_E4_punc10",
+  "witness_weight": 11,
+  "punc_weight": 10,
+  "witness_core": [
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      245
+    ],
+    [
+      9,
+      197
+    ],
+    [
+      11,
+      373
+    ],
+    [
+      12,
+      36
+    ],
+    [
+      12,
+      299
+    ],
+    [
+      20,
+      228
+    ],
+    [
+      21,
+      327
+    ],
+    [
+      23,
+      19
+    ],
+    [
+      24,
+      215
+    ],
+    [
+      25,
+      297
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 11,
+    "punc_core": 10,
+    "wt_e5": 12,
+    "punc_e5": 11,
+    "wt_e6": 16,
+    "punc_e6": 15,
+    "wt_e7": 18,
+    "punc_e7": 17,
+    "wt_e8": 20,
+    "punc_e8": 19,
+    "wt_full": 95,
+    "punc_full": 94
+  }
+}

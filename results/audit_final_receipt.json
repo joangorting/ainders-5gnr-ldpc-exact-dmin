@@ -1,0 +1,60 @@
+{
+  "tables_verified": {
+    "bg1_nnz": 316,
+    "bg2_nnz": 197,
+    "lifting_sizes": 51,
+    "puncturing_injective_lifts": 102
+  },
+  "macwilliams_z3": {
+    "C_E4_3": [
+      0,
+      9,
+      24,
+      738,
+      5673,
+      74909
+    ],
+    "C_E6_3": [
+      0,
+      9,
+      6,
+      297,
+      1317,
+      21895
+    ],
+    "Cp_E4_3": [
+      0,
+      45,
+      968,
+      15852,
+      218232,
+      2442557
+    ]
+  },
+  "prover_a_search_receipts": 89,
+  "composite_exact_receipts": 1,
+  "witness_only_receipts": 4,
+  "witnesses_verified": 70,
+  "dual_compiler_matches": 4,
+  "lrat_suites_metadata_checked": 12,
+  "lrat_branches_cnf_recomputed": 178,
+  "b2_metadata_checked": 41,
+  "lean_declared_theorems": 72,
+  "lean_distinct_witness_pairs": 58,
+  "tamper_controls_rejected": 207,
+  "tamper_controls_total": 207,
+  "live_native_replayed_a": 0,
+  "live_native_replayed_b2": 0,
+  "live_lrat_replayed_suites": 0,
+  "live_lrat_replayed_branches": 0,
+  "replay_config": {
+    "replay_native": false,
+    "replay_max_nodes": 100000000,
+    "replay_lrat": false,
+    "replay_lrat_max_Z": 96,
+    "lrat_check_enabled": true,
+    "cadical_enabled": true
+  },
+  "python_debug_flag": false,
+  "status": "ALL_CHECKS_PASSED"
+}

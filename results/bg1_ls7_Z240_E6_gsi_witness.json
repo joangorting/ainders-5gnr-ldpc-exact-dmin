@@ -1,0 +1,77 @@
+{
+  "receipt_type": "witness_only",
+  "bg": 1,
+  "mode": "unpunc",
+  "layers": 6,
+  "ls": 7,
+  "Z": 240,
+  "subcols": [],
+  "witness_source": "K. Kumar, Technical Report GSI-R-0010 (Nov. 16, 2026), independently verified in Lean 4 and Layer 3",
+  "witness_weight": 12,
+  "punc_weight": 12,
+  "witness_core": [
+    [
+      2,
+      0
+    ],
+    [
+      10,
+      171
+    ],
+    [
+      10,
+      238
+    ],
+    [
+      11,
+      79
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      17,
+      100
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      24,
+      4
+    ],
+    [
+      24,
+      68
+    ],
+    [
+      25,
+      68
+    ],
+    [
+      25,
+      103
+    ],
+    [
+      25,
+      170
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 12,
+    "punc_core": 12,
+    "wt_e5": 12,
+    "punc_e5": 12,
+    "wt_e6": 12,
+    "punc_e6": 12,
+    "wt_e7": 17,
+    "punc_e7": 17,
+    "wt_e8": 17,
+    "punc_e8": 17,
+    "wt_full": 79,
+    "punc_full": 79
+  }
+}

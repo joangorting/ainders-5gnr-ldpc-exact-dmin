@@ -1,0 +1,428 @@
+{
+  "receipt_type": "prover_a_search",
+  "bg": 2,
+  "mode": "unpunc",
+  "layers": 7,
+  "ls": 6,
+  "Z": 208,
+  "compiler": "clang-21.0.0 (apple-21000101)",
+  "subcols": [],
+  "d_core_assumption": 8,
+  "search_wmin": 1,
+  "search_wmax": 14,
+  "lower_bound_proved": true,
+  "proved_lb": 14,
+  "witness_weight": 14,
+  "exact_d": 14,
+  "witness_core": [
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      118
+    ],
+    [
+      4,
+      149
+    ],
+    [
+      8,
+      114
+    ],
+    [
+      8,
+      129
+    ],
+    [
+      8,
+      157
+    ],
+    [
+      12,
+      100
+    ],
+    [
+      12,
+      143
+    ],
+    [
+      12,
+      146
+    ],
+    [
+      12,
+      205
+    ],
+    [
+      13,
+      100
+    ],
+    [
+      13,
+      146
+    ],
+    [
+      13,
+      174
+    ],
+    [
+      13,
+      190
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 14,
+    "punc_core": 14,
+    "wt_e5": 14,
+    "punc_e5": 14,
+    "wt_e6": 14,
+    "punc_e6": 14,
+    "wt_e7": 14,
+    "punc_e7": 14,
+    "wt_e8": 18,
+    "punc_e8": 18,
+    "wt_full": 97,
+    "punc_full": 97
+  },
+  "steps": [
+    {
+      "w": 1,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 14,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 2,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 14,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 3,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 59,
+      "elapsed_sec": 0.0003,
+      "nodes_per_b0": [
+        8,
+        7,
+        6,
+        5,
+        5,
+        7,
+        4,
+        5,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 4,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 278,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        57,
+        43,
+        40,
+        25,
+        29,
+        28,
+        17,
+        15,
+        11,
+        7,
+        3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 5,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 1542,
+      "elapsed_sec": 0.0001,
+      "nodes_per_b0": [
+        418,
+        292,
+        252,
+        146,
+        143,
+        124,
+        66,
+        49,
+        30,
+        15,
+        4,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 6,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 8739,
+      "elapsed_sec": 0.0002,
+      "nodes_per_b0": [
+        2814,
+        1886,
+        1515,
+        826,
+        728,
+        469,
+        235,
+        146,
+        80,
+        31,
+        6,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 7,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 44618,
+      "elapsed_sec": 0.0009,
+      "nodes_per_b0": [
+        14336,
+        10253,
+        9309,
+        3929,
+        3464,
+        1786,
+        855,
+        420,
+        198,
+        57,
+        8,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 8,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 208056,
+      "elapsed_sec": 0.0028,
+      "nodes_per_b0": [
+        64752,
+        48754,
+        52168,
+        17159,
+        14575,
+        6293,
+        2646,
+        1136,
+        457,
+        103,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 9,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 929067,
+      "elapsed_sec": 0.0112,
+      "nodes_per_b0": [
+        299005,
+        210858,
+        262680,
+        67215,
+        56491,
+        20779,
+        7731,
+        3143,
+        979,
+        171,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 10,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 4226639,
+      "elapsed_sec": 0.0391,
+      "nodes_per_b0": [
+        1521018,
+        961463,
+        1198822,
+        254704,
+        195156,
+        63811,
+        21726,
+        7493,
+        2134,
+        297,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 11,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 20133797,
+      "elapsed_sec": 0.2011,
+      "nodes_per_b0": [
+        8271123,
+        4727118,
+        5089577,
+        1039366,
+        719402,
+        197257,
+        64270,
+        20026,
+        5114,
+        529,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 12,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 98841152,
+      "elapsed_sec": 1.227,
+      "nodes_per_b0": [
+        44352688,
+        24405049,
+        21946059,
+        4554486,
+        2671750,
+        650140,
+        201790,
+        46369,
+        11881,
+        925,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 13,
+      "found": false,
+      "expected_branches": 14,
+      "completed_branches": 14,
+      "nodes": 487671767,
+      "elapsed_sec": 6.6739,
+      "nodes_per_b0": [
+        227692493,
+        124406533,
+        101343985,
+        20415876,
+        10849387,
+        2161384,
+        646643,
+        125832,
+        27966,
+        1653,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 14,
+      "found": true,
+      "expected_branches": 14,
+      "completed_branches": 1,
+      "nodes": 420744450,
+      "elapsed_sec": 3.8236,
+      "nodes_per_b0": [
+        107095957,
+        107197028,
+        108436003,
+        88448339,
+        9567123,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "receipt_type": "composite_exact",
+  "bg": 1,
+  "mode": "punc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 192,
+  "subcols": [],
+  "lower_bound_receipt": "bg1_ls1_Z192_puncE4_w8.json",
+  "proved_lb": 9,
+  "witness_weight": 9,
+  "punc_weight": 9,
+  "exact_d": 9,
+  "witness_source": "Independent punctured-core search; kernel-verified in Lean 4 as LDPC5G.Witnesses.bg1_ls1_Z192_puncE4_wt9",
+  "witness_core": [
+    [
+      1,
+      0
+    ],
+    [
+      7,
+      81
+    ],
+    [
+      20,
+      144
+    ],
+    [
+      21,
+      93
+    ],
+    [
+      23,
+      6
+    ],
+    [
+      23,
+      131
+    ],
+    [
+      23,
+      173
+    ],
+    [
+      24,
+      6
+    ],
+    [
+      24,
+      131
+    ],
+    [
+      24,
+      134
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 10,
+    "punc_core": 9,
+    "wt_e5": 11,
+    "punc_e5": 10,
+    "wt_e6": 13,
+    "punc_e6": 12,
+    "wt_e7": 14,
+    "punc_e7": 13,
+    "wt_e8": 16,
+    "punc_e8": 15,
+    "wt_full": 78,
+    "punc_full": 77
+  }
+}

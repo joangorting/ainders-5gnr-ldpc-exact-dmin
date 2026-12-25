@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this exact minimum distance atlas, formal proofs, or verification suite, please cite this work."
+title: "Independently Certified Minimum Distance Atlas and Multi-Kernel Verification for 3GPP 5G NR (TS 38.212) Base Graph 1 and Base Graph 2 LDPC Codes"
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: "MIT"
+keywords:
+  - "5G NR"
+  - "3GPP TS 38.212"
+  - "QC-LDPC"
+  - "minimum distance"
+  - "formal verification"
+  - "Lean 4"
+  - "LRAT"

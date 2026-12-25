@@ -1,0 +1,158 @@
+{
+  "receipt_type": "prover_b1_lrat",
+  "prover": "Prover_B1_SAT_CaDiCaL_LRAT",
+  "bg": 2,
+  "ls": 5,
+  "Z": 352,
+  "layers": 4,
+  "W": 7,
+  "subcols": [],
+  "data_sha256": "c8aa281bb139fe72d0160e2575a84aa33ce13d973bb38a5cac75df261a3671e1",
+  "status": "UNSAT_ALL_LRAT_VERIFIED",
+  "proved_lb": 8,
+  "witness_weight": null,
+  "witness_core": null,
+  "elapsed_sec": 278.8316,
+  "b0_results": [
+    {
+      "b0": 0,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 44340,
+      "nclauses": 106273,
+      "cnf_sha256": "3295c6b9510dfd9a3f8a68c3f7c656e428a906be33569fe32290e31b4dbb42f9",
+      "lrat_bytes": 2196171058,
+      "lrat_sha256": "bb3d03cb016ada5e98c390d9840efa4f157b4bcdd518efb33f084813174cbadb",
+      "elapsed_sec": 77.8712
+    },
+    {
+      "b0": 1,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 40820,
+      "nclauses": 97473,
+      "cnf_sha256": "a112087300a9720521d0012e6e98cd5a50fffb2f4e41621c6179a13dd1596b48",
+      "lrat_bytes": 1530176148,
+      "lrat_sha256": "867c23abe5546a159900799a432886aac0f23b8b8d55cfaa3007cf783480c25a",
+      "elapsed_sec": 42.1403
+    },
+    {
+      "b0": 2,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 37300,
+      "nclauses": 88673,
+      "cnf_sha256": "d276d2c8c8526a3756e073dadc46e9b3e592095f0cedf9d1b180ce73fbc6c47c",
+      "lrat_bytes": 1992560476,
+      "lrat_sha256": "ba6f352ca0d2c35ee56896404024e6308172d23a7bf373a0944c7efc049ec066",
+      "elapsed_sec": 61.5669
+    },
+    {
+      "b0": 3,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 34132,
+      "nclauses": 81281,
+      "cnf_sha256": "904cbb824c932eac5275003546f1b7c262a3df358e1361870a31d6b3ac1c0214",
+      "lrat_bytes": 576690980,
+      "lrat_sha256": "9390a0b914f100943c12dd1622b2e3f197ab7973c5d764462ae4f129d448b57b",
+      "elapsed_sec": 14.7914
+    },
+    {
+      "b0": 4,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 30612,
+      "nclauses": 72481,
+      "cnf_sha256": "cf568b7dfc2622e8bd1c47d4cf17b122c5f3f08bcdfbeb7927e4f6d2654503b5",
+      "lrat_bytes": 369009416,
+      "lrat_sha256": "55b7f15d846215a621e5945f02f3adbe7155a801084a68aaa62d37aedd8362f4",
+      "elapsed_sec": 10.5549
+    },
+    {
+      "b0": 5,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 27092,
+      "nclauses": 63681,
+      "cnf_sha256": "1b66adef0a59d9690c2869741d88d484de9530ec82f14009438e37246c4b6f5e",
+      "lrat_bytes": 323867370,
+      "lrat_sha256": "1fb6c8ca64b19df16df154bccc4149c7de4f12169e8d684963479dea5321be1a",
+      "elapsed_sec": 7.7923
+    },
+    {
+      "b0": 6,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 23924,
+      "nclauses": 56289,
+      "cnf_sha256": "2b27757797822ebc2e14ca7f5d332a608ba601f2779e5ed95334c8ebe686cdf4",
+      "lrat_bytes": 89131012,
+      "lrat_sha256": "d638576c8931ec59f698d1b03a87434804277481a8c3b4891e523f1e85d88335",
+      "elapsed_sec": 1.9227
+    },
+    {
+      "b0": 7,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 20404,
+      "nclauses": 47489,
+      "cnf_sha256": "c0b88c25c5182e11ba25df6259666bec0e304b5bcada525495933444a98af0bf",
+      "lrat_bytes": 41319974,
+      "lrat_sha256": "2a11cb8dce008838b8084edadcb64164ddcf66077c3007e1dbf38ca780317a1c",
+      "elapsed_sec": 1.0037
+    },
+    {
+      "b0": 8,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 17236,
+      "nclauses": 40097,
+      "cnf_sha256": "5d78e9b9f68f54b10e5051e7c50b196a3d0603cd7b1df0350b24f21690b2f91f",
+      "lrat_bytes": 6879802,
+      "lrat_sha256": "3813ce52f88e2cd0356352ca2e103868b378342bbaf2ccb4d191cebf2cbe63c8",
+      "elapsed_sec": 0.1629
+    },
+    {
+      "b0": 9,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 13716,
+      "nclauses": 31297,
+      "cnf_sha256": "1685c1fbb5e3f160bc288132c3ecc495e32a77eb31e490cb7d65c81c3523c7bf",
+      "lrat_bytes": 2610099,
+      "lrat_sha256": "bbe6cd5cd628d1a8c4dd84ae9ffb59fb9ad41b36e787f1dfd41b0032609ea9f2",
+      "elapsed_sec": 0.0624
+    },
+    {
+      "b0": 10,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 10196,
+      "nclauses": 22497,
+      "cnf_sha256": "d3a4720529ebadf4e5bdabe8f34bb13686065a2784c10aa5dee27f69b6f4bafb",
+      "lrat_bytes": 299282,
+      "lrat_sha256": "76f566060c1e9631c4386c12b9174c9171fa4d43d88af6db48e177a9f69987aa",
+      "elapsed_sec": 0.0173
+    },
+    {
+      "b0": 11,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 7380,
+      "nclauses": 15809,
+      "cnf_sha256": "b56244e688a018753528ee697104a2f20c631729459ebd5938f78c613f5542e4",
+      "lrat_bytes": 14,
+      "lrat_sha256": "a7237ef4bd978d3e1d4f18589e4a473169449381dcfbbf2d190fc844bfc31f1d",
+      "elapsed_sec": 0.011
+    },
+    {
+      "b0": 12,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 4916,
+      "nclauses": 10529,
+      "cnf_sha256": "cf667c83c035ccf6ea823eda9f332f7b4954f5fa85e51c07a730f87587dcea4b",
+      "lrat_bytes": 14,
+      "lrat_sha256": "993f2ec6aaf8574d85fd5e6f59e83587ee02b4036e1754405af36aaeabf34e8d",
+      "elapsed_sec": 0.0084
+    },
+    {
+      "b0": 13,
+      "status": "UNSAT_LRAT_VERIFIED",
+      "nvars": 2452,
+      "nclauses": 5249,
+      "cnf_sha256": "09851465776bd4234c0459aca168ae11a666525f9fc1b3bc1a5fafd7e430e710",
+      "lrat_bytes": 13,
+      "lrat_sha256": "5b5f0e771e6de215b78c079f6c6c1e3b81a645cdfdc4e839e4bd5351d3e4a5c0",
+      "elapsed_sec": 0.0058
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "receipt_type": "prover_a_search",
+  "bg": 1,
+  "mode": "unpunc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 192,
+  "compiler": "clang-23.1.1",
+  "subcols": [
+    4,
+    7,
+    8,
+    14,
+    17,
+    24,
+    25
+  ],
+  "d_core_assumption": 0,
+  "search_wmin": 13,
+  "search_wmax": 13,
+  "lower_bound_proved": true,
+  "proved_lb": 14,
+  "witness_weight": null,
+  "exact_d": null,
+  "witness_core": [],
+  "witness_audit": {
+    "syn_core_ok": false,
+    "wt_core": 0,
+    "punc_core": 0,
+    "wt_e5": 0,
+    "punc_e5": 0,
+    "wt_e6": 0,
+    "punc_e6": 0,
+    "wt_e7": 0,
+    "punc_e7": 0,
+    "wt_e8": 0,
+    "punc_e8": 0,
+    "wt_full": 0,
+    "punc_full": 0
+  },
+  "steps": [
+    {
+      "w": 13,
+      "found": false,
+      "expected_branches": 7,
+      "completed_branches": 7,
+      "nodes": 8564163,
+      "elapsed_sec": 0.1328,
+      "nodes_per_b0": [
+        7315472,
+        1137284,
+        106763,
+        4598,
+        44,
+        1,
+        1
+      ]
+    }
+  ]
+}

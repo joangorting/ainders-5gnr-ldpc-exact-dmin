@@ -1,0 +1,128 @@
+{
+  "receipt_type": "prover_a_search",
+  "bg": 1,
+  "mode": "punc",
+  "layers": 4,
+  "ls": 1,
+  "Z": 3,
+  "compiler": "clang-21.0.0 (apple-21000101)",
+  "subcols": [],
+  "d_core_assumption": 0,
+  "search_wmin": 1,
+  "search_wmax": 3,
+  "lower_bound_proved": true,
+  "proved_lb": 2,
+  "witness_weight": 2,
+  "exact_d": 2,
+  "witness_core": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      16,
+      1
+    ]
+  ],
+  "witness_audit": {
+    "syn_core_ok": true,
+    "wt_core": 6,
+    "punc_core": 2,
+    "wt_e5": 8,
+    "punc_e5": 4,
+    "wt_e6": 10,
+    "punc_e6": 6,
+    "wt_e7": 12,
+    "punc_e7": 8,
+    "wt_e8": 14,
+    "punc_e8": 10,
+    "wt_full": 83,
+    "punc_full": 79
+  },
+  "steps": [
+    {
+      "w": 1,
+      "found": false,
+      "expected_branches": 24,
+      "completed_branches": 24,
+      "nodes": 24,
+      "elapsed_sec": 0.0002,
+      "nodes_per_b0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "w": 2,
+      "found": true,
+      "expected_branches": 24,
+      "completed_branches": 1,
+      "nodes": 2,
+      "elapsed_sec": 0.0002,
+      "nodes_per_b0": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

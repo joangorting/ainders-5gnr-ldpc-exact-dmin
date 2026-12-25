@@ -1,0 +1,20 @@
+name = "nr_ldpc_exact_dmin"
+version = "0.1.0"
+description = "Pure Lean 4.36.0 + Mathlib structural theorems and kernel-verified codeword witnesses for 3GPP TS 38.212 5G NR BG1 & BG2 QC-LDPC codes"
+license = "MIT"
+keywords = ["coding-theory", "ldpc", "5g-nr", "3gpp-ts-38-212", "formal-verification"]
+defaultTargets = ["LDPC5G"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LDPC5G"
